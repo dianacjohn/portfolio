@@ -18,7 +18,7 @@ Software engineer turned content engineer who builds documentation workflows and
 
 ### Nokia – Senior Technical Writer
 
-*Sunnyvale, CA | Nov 2022 – Dec 2026*
+*Sunnyvale, CA | Nov 2022–Dec 2026*
 
 Senior technical writer and release notes team lead for SR Linux, Nokia's data center network operating system. Authored installation, configuration, and routing documentation, and built AI skills for the TechPubs Cursor AI workgroup's shared library.
 
@@ -34,7 +34,7 @@ Senior technical writer and release notes team lead for SR Linux, Nokia's data c
 
 ### Nokia – Principal Information Developer, Service Management Platform (SMP)
 
-*Bangalore, India | Oct 2020 – Sep 2022*
+*Bangalore, India | Oct 2020–Sep 2022*
 
 Led end-to-end documentation for multiple Service Management Platform releases, including user and admin guides, API reference documentation, and release notes, working with globally distributed cross-functional teams in an Agile (SAFe) environment.
 
@@ -44,7 +44,7 @@ Led end-to-end documentation for multiple Service Management Platform releases, 
 
 ### Nokia – Senior Information Developer, Service Management Platform (SMP)
 
-*Bangalore, India | Apr 2017 – Sep 2020*
+*Bangalore, India | Apr 2017–Sep 2020*
 
 Documented multiple SMP releases, including user and admin guides, API reference documentation, and release notes. Promoted to Principal Information Developer in October 2020.
 
@@ -52,7 +52,7 @@ Documented multiple SMP releases, including user and admin guides, API reference
 
 ### Collabera (consultant at McAfee / Intel Security) – Technical Writer, ePO Developer Documentation
 
-*Bangalore, India | Aug 2015 – Mar 2017*
+*Bangalore, India | Aug 2015–Mar 2017*
 
 Created internal developer documentation for McAfee ePO (now Trellix ePO), an endpoint security management platform, and its cloud ecosystem, supporting product and engineering teams.
 
@@ -64,7 +64,7 @@ Created internal developer documentation for McAfee ePO (now Trellix ePO), an en
 
 ### Huawei Technologies (Contract) – Sr. Software Engineer, Software Application Testing
 
-*Bangalore, India | Aug 2010 – Jul 2015*
+*Bangalore, India | Aug 2010–Jul 2015*
 
 Tested Android applications on Huawei handsets and tablets across multiple releases, owning test planning, execution, and defect triage.
 
@@ -74,7 +74,7 @@ Tested Android applications on Huawei handsets and tablets across multiple relea
 
 ### L&T InfoTech – Software Engineer
 
-*Bangalore, India | Sep 2005 – Jul 2010*
+*Bangalore, India | Sep 2005–Jul 2010*
 
 Developed and tested telecom and mobile software for customers including Airvana, Samsung, NEC, Sony Ericsson, NASCAR, and ADA, and wrote requirements, design, and verification documents.
 

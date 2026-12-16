@@ -186,6 +186,11 @@ Issues hit while building this site, and how they were resolved. Grouped by stag
 - **Impact:** This message on its own doesn't mean there are hidden errors. Errors and warnings have separate limits, so if no error annotations appear, there were no errors.
 - **Fix:** To see every finding, open the run in the **Actions** tab and read the full log of the Vale step.
 
+### Vale flagged a date range on my resume
+- **Symptom:** `[Google.EmDash] Don't put a space before or after a dash.` on `src/pages/resume.md` line 21, `Nov 2022 – Dec 2026`.
+- **Cause:** Google style writes ranges with a dash and no spaces around it. The rule covers the shorter en dash (–) in date ranges too, not only the long em dash (—). The other dates on the page have the same spaces, but Vale only checks lines a pull request changes, and line 21 was the only date I edited.
+- **Fix:** Remove the spaces: `Nov 2022–Dec 2026`. For consistency, use the same format for every date range on the page.
+
 ### Commas and periods go inside quotation marks
 - **Symptom:** `[Google.Quotes] Commas and periods go inside quotation marks.` on `with "The following example…", so`.
 - **Fix:** Rewrite the sentence, or, when quoting literal text, use code formatting: `` `The following example…` ``. Vale skips code.
