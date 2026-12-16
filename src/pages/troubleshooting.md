@@ -130,6 +130,14 @@ Issues hit while building this site, and how they were resolved. Grouped by stag
 - **Fix:** Use the MDX comment form, `{/* truncate */}`. Docusaurus still recognizes it as the marker for where the post preview ends. (The error message itself suggests this: "to create a comment in MDX, use `{/* text */}`".)
 - **Note:** The broken line came from a draft Claude wrote. The build caught it before it reached GitHub.
 
+### Build fails on my computer: "Failed to load native binding" (SWC)
+- **Symptom:** In December 2026, `npm run build` failed on my Windows computer with `Error: Failed to load native binding` from `@swc/html`, ending in `SWC native addon: load verified addon C:\Users\…\AppData\Local\swc\…node: LoadLibraryExW failed`. It had worked in November, and none of my content changes caused it.
+- **Cause:** Docusaurus uses SWC, a fast helper with a Windows-specific program file, to compress the finished pages. Windows refuses to load that file. The first message, `Cannot find module './swc-html.win32-x64-msvc.node'`, is normal; the `LoadLibraryExW failed` line is the real failure.
+- **Tried, didn't fix it:** Deleting `node_modules` and running `npm ci`. Deleting SWC's cache folder (`rmdir /s /q "%LOCALAPPDATA%\swc"` in Command Prompt).
+- **Impact:** Only my computer. GitHub builds the site on its own Linux machines when I deploy, and `npm start` (the local preview) doesn't use this helper.
+- **Still open:** Likely a missing Microsoft Visual C++ Redistributable, or Windows security blocking the file.
+- **Command Prompt vs PowerShell:** `Remove-Item` is a PowerShell command. In Command Prompt, delete a folder with `rmdir /s /q <folder>`.
+
 ### Build warning: `localStorage is not available because --localstorage-file was not provided`
 - **Impact:** Harmless. It comes from an experimental feature in Node 26, and the build still completes.
 
@@ -163,13 +171,15 @@ Issues hit while building this site, and how they were resolved. Grouped by stag
 
 ### "How I built this" is first person too
 - **Cause:** The strict `vale` job checked all of `src/pages`, and the How I built this page is written in first person ("I", "my"), so it would fail on warnings.
-- **Fix:** The strict `vale` job now lists its pages by name (`about.md`, `resume.md`, `projects.md` and `README.md`), and the errors-only `vale-blog` job checks `blog` plus `src/pages/how-i-built-this.md`. The page still gets checked for real errors, such as my telecom terms.
+- **Fix:** The strict `vale` job now lists its pages by name, and the errors-only `vale-blog` job checks `blog` plus `src/pages/how-i-built-this.md`. The page still gets checked for real errors, such as my telecom terms.
+- **Update (December 2026):** Editing the About and Resume pages, and rewriting the README, hit the same problem: first-person words and passive phrases ("is merged") are warnings or suggestions, and the strict job fails on those. All three moved to the errors-only list. The strict `vale` job now checks only `src/pages/projects.md`.
 - **Watch out:** Because pages are listed by name, a **new** page in `src/pages` isn't checked by Vale until I add it to one of the two `files:` lists in `docs-checks.yml`.
 
 ### A workflow file stops working because of indentation
 - **Symptom:** In `docs-checks.yml`, `files:` was indented 8 spaces, while `fail_on_error:` below it was indented 10.
 - **Cause:** In YAML, indentation shows what belongs to what. `files:` has to sit inside `with:`, lined up with the other settings. With the wrong indentation, GitHub can't read the workflow, and none of the checks run.
 - **Fix:** Line up every setting under `with:` in the same column. Use spaces, never Tab.
+- **Happened twice:** Pasting a whole new `files:` line over the old one also replaced its leading spaces. To avoid it, select only the value after `files: ` (from `'[` to `]'`) and paste over that, so the indentation stays as it was.
 
 ### Error: "reviewdog: Too many results (annotations) in diff"
 - **Cause:** GitHub shows at most 10 warning and 10 error annotations per step, so long result lists get cut off.
