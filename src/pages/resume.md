@@ -18,23 +18,23 @@ Software engineer turned content engineer who builds documentation workflows and
 
 ### Nokia – Senior Technical Writer
 
-*Sunnyvale, CA | Nov 2022 – Present*
+*Sunnyvale, CA | Nov 2022–Dec 2026*
 
 Senior technical writer and release notes team lead for SR Linux, Nokia's data center network operating system. Authored installation, configuration, and routing documentation, and built AI skills for the TechPubs Cursor AI workgroup's shared library.
 
 - Partnered with one other writer to convert 54 pages of SR Linux security content into chunked Q&A Markdown with DITA-OT for the RAG pipeline behind AskSRL, the AI assistant in the SR Linux CLI. Evaluated answers against the source docs, identified failure patterns (ungrounded answers, hallucinated features, truncated sections, dropped brackets in code samples), and recommended finer chunking to improve retrieval.
 - Designed, ran, and evaluated Kapa.ai chatbot test scenarios after its portal integration, surfacing unanswerable questions that led to a new out-of-scope response directing customers to Nokia Services.
 - Proposed and built an email-to-Jira automation with Nokia IT, outsourced IT partners, and the Doctools team, filtering for feedback emails only, and rolled it out across 14 to 15 products.
-- Lead the SR Linux release notes process across 10 to 15 releases, co-authored its standards, and mentor new writers on the process.
-- Built Cursor skills for release notes, glossary maintenance, and documentation planning from PRDs and SME input for the TechPubs Cursor AI workgroup's shared library (colleagues still use the release notes skills), and wrote in-house automation scripts through prompt engineering with Nokia's internal AI platform.
+- Led the SR Linux release notes process across 10 to 15 releases, co-authored its standards, and mentored new writers on the process.
+- Built Cursor skills for release notes, glossary maintenance, and documentation planning from PRDs and SME input for the TechPubs Cursor AI workgroup's shared library (colleagues continued to use the release notes skills), and wrote in-house automation scripts through prompt engineering with Nokia's internal AI platform.
 - Co-developed the WebHelp version drop-down for switching between documentation releases, writing AI-assisted Python scripts, then diagnosed and fixed an infinite loop on nonexistent versions that flooded production logs and degraded the server over a weekend, using AI-assisted debugging.
 - Tested documented configurations on the SR Linux simulator before publishing, covering SR-TE, IS-IS multi-topology, multicast, RADIUS, DNS, and SSH, and reviewed content with networking and engineering SMEs.
-- Run a docs-as-code release flow: author DITA content in Oxygen XML Author, commit to GitLab through SourceTree, build WebHelp output, and deliver it to staging and production.
+- Ran a docs-as-code release flow: authored DITA content in Oxygen XML Author, committed to GitLab through SourceTree, built WebHelp output, and delivered it to staging and production.
 - Improved the WebHelp reader experience as an active member of the Oxygen WebHelp workgroup by reviewing the interface against competitor products and customer feedback, and harmonized WebHelp guides across Nokia communication teams.
 
 ### Nokia – Principal Information Developer, Service Management Platform (SMP)
 
-*Bangalore, India | Oct 2020 – Sep 2022*
+*Bangalore, India | Oct 2020–Sep 2022*
 
 Led end-to-end documentation for multiple Service Management Platform releases, including user and admin guides, API reference documentation, and release notes, working with globally distributed cross-functional teams in an Agile (SAFe) environment.
 
@@ -44,7 +44,7 @@ Led end-to-end documentation for multiple Service Management Platform releases, 
 
 ### Nokia – Senior Information Developer, Service Management Platform (SMP)
 
-*Bangalore, India | Apr 2017 – Sep 2020*
+*Bangalore, India | Apr 2017–Sep 2020*
 
 Documented multiple SMP releases, including user and admin guides, API reference documentation, and release notes. Promoted to Principal Information Developer in October 2020.
 
@@ -52,7 +52,7 @@ Documented multiple SMP releases, including user and admin guides, API reference
 
 ### Collabera (consultant at McAfee / Intel Security) – Technical Writer, ePO Developer Documentation
 
-*Bangalore, India | Aug 2015 – Mar 2017*
+*Bangalore, India | Aug 2015–Mar 2017*
 
 Created internal developer documentation for McAfee ePO (now Trellix ePO), an endpoint security management platform, and its cloud ecosystem, supporting product and engineering teams.
 
@@ -64,7 +64,7 @@ Created internal developer documentation for McAfee ePO (now Trellix ePO), an en
 
 ### Huawei Technologies (Contract) – Sr. Software Engineer, Software Application Testing
 
-*Bangalore, India | Aug 2010 – Jul 2015*
+*Bangalore, India | Aug 2010–Jul 2015*
 
 Tested Android applications on Huawei handsets and tablets across multiple releases, owning test planning, execution, and defect triage.
 
@@ -74,7 +74,7 @@ Tested Android applications on Huawei handsets and tablets across multiple relea
 
 ### L&T InfoTech – Software Engineer
 
-*Bangalore, India | Sep 2005 – Jul 2010*
+*Bangalore, India | Sep 2005–Jul 2010*
 
 Developed and tested telecom and mobile software for customers including Airvana, Samsung, NEC, Sony Ericsson, NASCAR, and ADA, and wrote requirements, design, and verification documents.
 

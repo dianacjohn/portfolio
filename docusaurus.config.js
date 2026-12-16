@@ -77,13 +77,13 @@ const config = {
       },
        navbar: {
         title: 'Diana John',
-                items: [
-           {to: '/about', label: 'About', position: 'left'},
+        items: [
+          {to: '/about', label: 'About', position: 'left'},
           {to: '/resume', label: 'Resume', position: 'left'},
           {to: '/projects', label: 'Portfolio', position: 'left'},
           {to: '/blog', label: 'Blog', position: 'left'},
           {to: '/how-i-built-this', label: 'How I built this', position: 'left'},
-		  {to: '/troubleshooting', label: 'Troubleshooting', position: 'left'},
+          {href: 'https://github.com/dianacjohn/portfolio', label: 'GitHub', position: 'right'},
         ],
       },
        footer: {
