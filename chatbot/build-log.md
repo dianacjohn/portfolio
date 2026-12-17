@@ -22,7 +22,10 @@ Add a chatbot to my portfolio site that answers visitors' questions about my exp
 ### No vector database
 
 - **Decision:** Give the AI the full text of my site with every question, instead of chunking it and retrieving pieces from a vector database.
-- **Why:** My whole site is roughly 15,000 to 20,000 tokens, which is small enough to send in full. Prompt caching keeps the cost low. Retrieval adds moving parts and new ways to fail, such as missing the right chunk. I've prepared chunked content for a RAG pipeline before, and part of that experience is knowing when you don't need it.
+- **Why:** My whole site is about 5,600 tokens (measured by the knowledge-file script; the first estimate was 15,000 to 20,000), which is small enough to send in full. Prompt caching keeps the cost low. Retrieval adds moving parts and new ways to fail, such as missing the right chunk. I've prepared chunked content for a RAG pipeline before, and part of that experience is knowing when you don't need it.
+- **What full context does better here:** the AI sees every page, so it can't miss an answer because a search picked the wrong chunk, and it can combine facts from several pages in one answer.
+- **What I still borrow from RAG practice:** cleaning the content (removing front matter and MDX comments, like removing generated IDs and escaped characters when I converted DITA to Markdown), labeling every page with its name and URL (like metadata on a chunk), and choosing what goes in (the raw troubleshooting notes stay out).
+- **When I'd switch to retrieval:** if the site grows to hundreds of posts, if sending everything becomes too slow or expensive, or if I add large documents. Then I'd chunk by heading, keep the page name and URL as metadata on each chunk, and send only the relevant chunks.
 
 ### Choose the AI service last
 
@@ -34,7 +37,7 @@ Add a chatbot to my portfolio site that answers visitors' questions about my exp
 | Phase | What | Needs an AI service? | Status |
 |---|---|---|---|
 | 1 | Rubric and test questions | No | Done |
-| 2 | Knowledge file: a script that collects my site's pages into one file | No | Not started |
+| 2 | Knowledge file: a script that collects my site's pages into one file | No | Done |
 | 3 | Chat box on the site, tested with pretend answers | No | Not started |
 | 4 | Connect to the AI service, then grade the bot against the rubric | Yes | Not started |
 
@@ -168,6 +171,26 @@ The expected answers for questions 1 to 4 and 8 come from my About and Resume pa
 - **Contact details:** optionally, the bot can offer visitors the choice to leave their name and email for me. That's the only way to know who someone is, because they chose to tell me.
 - **Why not identify visitors another way:** tracking people without their consent is a privacy problem, and a bad look for a site about trustworthy documentation and AI.
 
+## Knowledge file
+
+- **Script:** `chatbot/build_knowledge.py`, in Python, using only built-in modules. Run it from the repository root with `python chatbot/build_knowledge.py`.
+- **What it does:** collects About, Resume, Portfolio, How I built this, and every blog post into `chatbot/knowledge.md`. It removes front matter and MDX comments, and wraps each page in `<page name="…" url="…">` so the bot knows which page each fact came from.
+- **What it leaves out:** the troubleshooting page. Those are raw build notes, not information about me.
+- **First run:** 5 pages, 22,480 characters, about 5,620 tokens (estimated at 4 characters per token).
+- **Why Python:** it's a real script I can explain, and it's proof of Python scripting for documentation roles that ask for it.
+- **Doing it by hand first:** to understand what the script does, I cleaned up and wrapped the About and Resume pages by hand in a practice file. About had no front matter, so it only needed wrapping; Resume needed its five front matter lines deleted, only in the bot's copy, never in the original page. While pasting, I lost the closing `</page>` tag after About, so the bot would have read my whole resume as part of the About page. Counting opening and closing tags caught it. That's exactly the kind of mistake a script never makes, and the real reason to automate this step.
+- **Not committed to Git:** `chatbot/knowledge.md` is in `.gitignore`. It's generated from my pages, so I keep the recipe (the script) in Git, not its output, the same way the built site (`build/`) isn't committed. That way the bot's reading material can never go out of date: it's rebuilt from the latest pages whenever it's needed.
+- **Watch out:** the bot can only be as accurate and as careful as the pages it reads. Anything I change on the site, such as removing a product name, needs the script to run again.
+
 ## Problems and fixes
 
-(Anything that goes wrong while building, and how I fixed it.)
+### Python wasn't installed
+
+- **Symptom:** `python --version` said "Python was not found; run without arguments to install from the Microsoft Store".
+- **Cause:** Windows ships with a shortcut that sends `python` to the Microsoft Store, but no actual Python.
+- **Fix:** Installed Python from python.org (the standard version, CPython), with **Add python.exe to PATH** ticked, then opened a new Command Prompt. `python --version` showed Python 3.15.3.
+
+### My token estimate was too high
+
+- **What happened:** Claude Code's first estimate for the site was 15,000 to 20,000 tokens. The script measured about 5,600.
+- **Lesson:** measure instead of guessing. The smaller size makes the full-context approach even cheaper and faster.

@@ -25,3 +25,5 @@ Thumbs.db
 .vscode/
 .idea/
 .github/styles/Google
+
+chatbot/knowledge.md
